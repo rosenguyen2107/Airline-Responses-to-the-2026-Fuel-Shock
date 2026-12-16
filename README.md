@@ -1,8 +1,6 @@
 # NYC Airfares and Jet Fuel Prices: Airline Pricing and Capacity Decisions
 
-**DATA 400 – Fall 2026**
-
-**Jules, Thao, Rose**
+**DATA 400 – Fall 2026** | **Jules, Thao, Rose**
 
 This project studies how changes in jet fuel prices are associated with airfares and seat capacity in U.S. domestic markets departing the New York City area (EWR, JFK, LGA, HPN, ISP, SWF), and whether those associations vary with route distance and market concentration.
 
