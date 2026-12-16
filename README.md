@@ -4,7 +4,6 @@
 
 This project studies how changes in jet fuel prices are associated with airfares and seat capacity in U.S. domestic markets departing the New York City area (EWR, JFK, LGA, HPN, ISP, SWF), and whether those associations vary with route distance and market concentration.
 
----
 
 ## Research question and hypotheses
 
@@ -18,7 +17,6 @@ This project studies how changes in jet fuel prices are associated with airfares
 
 A result counts as significant only if the **conservative p-value** is below 0.05. That value is the largest of three p-values: two-way clustered (market and quarter), wild cluster bootstrap by quarter, and wild cluster bootstrap by market.
 
----
 
 ## Getting the data
 
@@ -31,11 +29,8 @@ All sources are public. Download them into a folder named **`Data/`** next to th
 | 3 | EIA **U.S. Gulf Coast kerosene-type jet fuel spot price**, daily | [EER_EPJK_PF4_RGC_DPGd.xls](https://www.eia.gov/dnav/pet/hist_xls/EER_EPJK_PF4_RGC_DPGd.xls) | `EER_EPJK` |
 | 4 | **CPI-U**, all items, not seasonally adjusted (BLS series CUUR0000SA0) | CSV of FRED series [CPIAUCNS](https://fred.stlouisfed.org/series/CPIAUCNS) | `CPIAUCNS` |
 
-Optional: the BTS **Airline Fuel Cost and Consumption** table is used only as industry context. To check the assumed fuel burn, enter yearly U.S. domestic gallons in `BTS_DOMESTIC_GALLONS` in the settings cell.
+The BTS **Airline Fuel Cost and Consumption** table is used only as industry context. To check the assumed fuel burn, enter yearly U.S. domestic gallons in `BTS_DOMESTIC_GALLONS` in the settings cell.
 
-**Record the download date** of each file in `DECISIONS.md`, because DOT and BTS revise past releases.
-
----
 
 ## How to run
 
@@ -52,9 +47,7 @@ Optional: the BTS **Airline Fuel Cost and Consumption** table is used only as in
 
 All key settings are in the second code cell, each with a comment: sample period, NYC airports, the nonstop threshold, regional-to-network carrier mapping, Easter quarters, bootstrap draws and seed, and the fuel-burn assumption.
 
----
-
-## Data preparation (summary)
+## Data preparation 
 
 - **Fare panel:** 262,087 Table 1a airport-pair quarters → 41,392 in 2021 Q1–2026 Q1 → 8,921 with NYC on one side → 8,353 valid rows. These collapse to 84 NYC destination markets, of which **58** have a fare in all 17 quarters and at least 39 nonstop departures per quarter. That gives **986 market-quarters** (2022 Q1–2026 Q1), and year-over-year differencing leaves **754 observations** in 13 quarters.
 - **Seat panel:** the **83** markets with nonstop service throughout 2022, observed 2023 Q1–2026 Q2 (**1,162** market-quarters). Route exits are kept as zero seats.
@@ -74,8 +67,6 @@ All key settings are in the second code cell, each with a comment: sample period
 | HHI | 2022 seat-share Herfindahl–Hirschman Index, thousands of points |
 | Weight | 2022 average daily passengers |
 
----
-
 ## Model
 
 Weighted least squares with route and quarter fixed effects:
@@ -92,8 +83,6 @@ Weighted least squares with route and quarter fixed effects:
 The notebook also estimates benchmark models (intercept only, national fuel, pooled), 16 robustness specifications, a placebo using next year's fuel, leave-one-year/quarter/market-out checks, a triple interaction, lagged fuel, and a monthly event study of the March 2026 fuel shock.
 
 **Implementation check:** fixed-effect absorption is verified against a dummy-variable regression and `statsmodels`, and the fast bootstrap against a brute-force bootstrap that re-estimates the full model.
-
----
 
 ## Main results
 
@@ -117,13 +106,11 @@ The notebook also estimates benchmark models (intercept only, national fuel, poo
 - The March 2026 event study fails its pre-trend test (p = 0.006), so it is descriptive only.
 - Results apply to 58 established NYC routes, not to all U.S. routes.
 
----
-
 ## Deliverables
 
-- Final report: `NYC_Fuel_Report_v2`
-- Poster: `NYC_Fuel_Poster.pptx`
-- Presentation slides: [add file name]
+- Final report: 
+- Poster: 
+- Presentation slides: 
 
 ## Data license
 
