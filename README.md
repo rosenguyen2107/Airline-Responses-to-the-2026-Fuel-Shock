@@ -108,9 +108,9 @@ The notebook also estimates benchmark models (intercept only, national fuel, poo
 
 ## Deliverables
 
-- Final report: 
-- Poster: 
-- Presentation slides: 
+- Final report: https://github.com/rosenguyen2107/Airline-Responses-to-the-2026-Fuel-Shock/blob/main/Report.pdf
+- Poster: https://github.com/rosenguyen2107/Airline-Responses-to-the-2026-Fuel-Shock/blob/main/Poster.pdf
+- Presentation slides: https://github.com/rosenguyen2107/Airline-Responses-to-the-2026-Fuel-Shock/blob/main/Presentation.pdf
 
 ## Data license
 
