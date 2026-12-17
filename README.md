@@ -34,18 +34,45 @@ The BTS **Airline Fuel Cost and Consumption** table is used only as industry con
 
 ## How to run
 
-1. Install Python 3.10+ and the packages:
+1. **Install Python 3.10+ and the packages:**
    ```bash
-   pip install -r requirements.txt
+   pip install pandas numpy scipy matplotlib statsmodels xlrd jupyter
    ```
-   `requirements.txt` should list: `pandas`, `numpy`, `scipy`, `statsmodels`, `matplotlib`, `xlrd` (xlrd is needed to read the EIA `.xls` file). Pin the exact versions with `pip freeze` once the notebook runs cleanly.
-2. Put the raw files in `Data/` (see above).
-3. Open `nyc_fuel_full_analysis.ipynb` and choose **Run All**.
-   - The first cell prints the raw data folder it found, the file it matched for each source, and the package versions.
-   - The wild cluster bootstrap uses 9,999 draws (seed 400), so a full run can take several minutes.
-4. Outputs appear in `data/processed/`, `output/figures/` and `output/tables/`.
+   `xlrd` reads the EIA `.xls` file; `statsmodels` is used only for the implementation checks in Section 4.12.
 
-All key settings are in the second code cell, each with a comment: sample period, NYC airports, the nonstop threshold, regional-to-network carrier mapping, Easter quarters, bootstrap draws and seed, and the fuel-burn assumption.
+2. **Put the raw files in one folder.** The notebook loads each file by its **exact name**, so rename any download that differs:
+
+   | Source | Required file name |
+   |---|---|
+   | DOT Table 1a | `Consumer_Airfare_Report__Table_1a_-_All_U.S._Airport_Pair_Markets_20261117.csv` |
+   | EIA jet fuel (daily) | `EER_EPJK_PF4_RGC_DPGd.xls` |
+   | CPI-U (FRED) | `CPIAUCNS.csv` |
+   | BTS T-100, 2021–2024 and 2026 | `T_T100D_SEGMENT_US_CARRIER_ONLY_<year>.csv` |
+   | BTS T-100, 2025 | `T_T100D_SEGMENT_US_CARRIER_ONLY-2025.csv` (hyphen, not underscore) |
+
+3. **Point the notebook to that folder.** In the cell under *Set the data directory*, change `DATA_DIR` to your folder, for example:
+   ```python
+   DATA_DIR = Path("C:/Users/yourname/Documents/airline_data")
+   ```
+   Run the cell and check that it prints `Data folder exists: True`.
+
+4. **Open `CODE_revised.ipynb` and choose Run All.** The notebook must run from top to bottom, because Section IV uses tables built in Sections I–III. A full run takes about 1–2 minutes, including the wild cluster bootstraps (9,999 draws, seed 400).
+
+5. **Read the results in the notebook.** All tables and figures are shown inline; nothing is written to disk.
+
+   | Section | Content |
+   |---|---|
+   | I – III | Data loading, cleaning, panel construction, EDA |
+   | 4.0 – 4.3 | Model overview (H1–H3), settings, estimation functions, variables |
+   | 4.4 – 4.5 | Baseline models; **main fare model M1/M2 (H1, H2)** |
+   | 4.6 – 4.8 | Distance bands, pass-through, robustness, placebo, concentration |
+   | 4.9 | **Seat-capacity model S1 (H3)** and the March 2026 event study |
+   | 4.10 – 4.11 | Model evaluation, error analysis, airport and carrier comparisons |
+   | 4.12 – 4.13 | Implementation checks; **summary of hypothesis tests** |
+
+**Settings.** Study period, NYC airports and data thresholds are in Section I (*Define research settings*). Model settings (bootstrap draws and seed, Easter quarters, airline types, fuel-burn assumption) are in Section 4.1.
+
+**Check that it ran correctly.** The table in Section 4.13 should show H1: +15.45 (conservative p = 0.063), H2: +0.58 (conservative p = 0.219) and H3: −1.31 (conservative p = 0.033), with 754 fare observations and 1,162 seat observations.
 
 ## Data preparation 
 
