@@ -142,3 +142,17 @@ The notebook also estimates benchmark models (intercept only, national fuel, poo
 ## Data license
 
 All data come from U.S. government sources (DOT, BTS, EIA, BLS) and from FRED, and are in the public domain or free to reuse with attribution. No personal information is used.
+
+## AI Use Disclosure
+
+We used **Claude (Anthropic)** during this project. All analytical decisions, interpretations and final results are the team's responsibility, and every AI-assisted output was reviewed, run and checked by the team.
+
+**What AI was used for**
+
+- **Data access:** finding the official download pages and table options for DOT Table 1a, BTS T-100, the EIA jet fuel series and CPI-U. The team downloaded all data files.
+- **Code review:** reviewing the analysis notebook and pointing out problems, including an undefined variable (`EASTER_QUARTER`) and a fuel series that ended in 2026 Q1, which dropped 2026 Q2 from the seat model.
+- **Code revision:** restructuring the regression section around H1–H3, shortening the estimation functions without changing their methods, standardizing comments, adding the March 2026 event study and the airport and carrier comparisons, and drafting the markdown insights under each model and chart. Sections I–III (data loading, cleaning and EDA) were written by the team and were not changed.
+
+**How we verified AI output**
+- We re-ran the full notebook from top to bottom and confirmed that the key results match the report.
+- We checked every number in the poster and README against the notebook output and the report.
