@@ -18,20 +18,6 @@ This project studies how changes in jet fuel prices are associated with airfares
 A result counts as significant only if the **conservative p-value** is below 0.05. That value is the largest of three p-values: two-way clustered (market and quarter), wild cluster bootstrap by quarter, and wild cluster bootstrap by market.
 
 
-## Getting the data
-
-All sources are public. Download them into a folder named **`Data/`** next to the notebook. The notebook finds each file by **keywords in its file name**, so keep the default names the sites give you.
-
-| # | Source | What to download | File name must contain |
-|---|---|---|---|
-| 1 | U.S. DOT Consumer Airfare Report, **Table 1a** (All U.S. Airport Pair Markets) | Full table as CSV from [data.transportation.gov](https://data.transportation.gov/Aviation/Consumer-Airfare-Report-Table-1a-All-U-S-Airport-P/tfrh-tu9e) | `Table 1a` |
-| 2 | BTS **T-100 Domestic Segment (U.S. Carriers)** | One CSV per year, **2021–2026**, from [TranStats](https://www.transtats.bts.gov/Tables.asp?QO_VQ=EEE). Choose the table, set the year and "All Months", select all fields, then download. | `T100D_SEGMENT_US_CARRIER` |
-| 3 | EIA **U.S. Gulf Coast kerosene-type jet fuel spot price**, daily | [EER_EPJK_PF4_RGC_DPGd.xls](https://www.eia.gov/dnav/pet/hist_xls/EER_EPJK_PF4_RGC_DPGd.xls) | `EER_EPJK` |
-| 4 | **CPI-U**, all items, not seasonally adjusted (BLS series CUUR0000SA0) | CSV of FRED series [CPIAUCNS](https://fred.stlouisfed.org/series/CPIAUCNS) | `CPIAUCNS` |
-
-The BTS **Airline Fuel Cost and Consumption** table is used only as industry context. To check the assumed fuel burn, enter yearly U.S. domestic gallons in `BTS_DOMESTIC_GALLONS` in the settings cell.
-
-
 ## How to run
 
 1. **Install Python 3.10+ and the packages:**
@@ -40,7 +26,7 @@ The BTS **Airline Fuel Cost and Consumption** table is used only as industry con
    ```
    `xlrd` reads the EIA `.xls` file; `statsmodels` is used only for the implementation checks in Section 4.12.
 
-2. **Put the raw files in one folder.** The notebook loads each file by its **exact name**, so rename any download that differs:
+2. **Download the Data folder.** The notebook loads each file by its **exact name**, so rename any download that differs:
 
    | Source | Required file name |
    |---|---|
@@ -48,15 +34,15 @@ The BTS **Airline Fuel Cost and Consumption** table is used only as industry con
    | EIA jet fuel (daily) | `EER_EPJK_PF4_RGC_DPGd.xls` |
    | CPI-U (FRED) | `CPIAUCNS.csv` |
    | BTS T-100, 2021–2024 and 2026 | `T_T100D_SEGMENT_US_CARRIER_ONLY_<year>.csv` |
-   | BTS T-100, 2025 | `T_T100D_SEGMENT_US_CARRIER_ONLY-2025.csv` (hyphen, not underscore) |
+   | BTS T-100, 2025 | `T_T100D_SEGMENT_US_CARRIER_ONLY-2025.csv` |
 
-3. **Point the notebook to that folder.** In the cell under *Set the data directory*, change `DATA_DIR` to your folder, for example:
+3. **Download the notebook and point it to the Data folder.** Open the `NYC Airfares and Jet Fuel Analysis.ipynb` notebook, in the cell under *Set the data directory*, change `DATA_DIR` to your folder, for example:
    ```python
-   DATA_DIR = Path("C:/Users/yourname/Documents/airline_data")
+   DATA_DIR = Path("C:/Users/yourname/Documents/Data")
    ```
    Run the cell and check that it prints `Data folder exists: True`.
 
-4. **Open `CODE_revised.ipynb` and choose Run All.** The notebook must run from top to bottom, because Section IV uses tables built in Sections I–III. A full run takes about 1–2 minutes, including the wild cluster bootstraps (9,999 draws, seed 400).
+4. **Choose Run All.** The notebook must run from top to bottom. A full run takes about 1–2 minutes, including the wild cluster bootstraps.
 
 5. **Read the results in the notebook.** All tables and figures are shown inline; nothing is written to disk.
 
